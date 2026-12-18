@@ -1,0 +1,23 @@
+column,meaning,type,unit,allowed_range,missing_value_code
+order_id,Synthetic order ID,text,-,YG-100000…YG-105999,none (never empty)
+created_at,Time the order was placed,datetime,Asia/Almaty,2026-10-01…2026-10-31,none
+city,City,category,-,"Almaty, Astana",none
+district,District of the pickup point,category,-,8 Almaty + 5 Astana districts,none
+tariff,Tariff,category,-,"Economy, Comfort, Business",none
+weather,Weather at order time,category,-,"clear, rain, snow, unknown",'unknown'
+drivers_nearby,Free drivers within ~2–3 km at order time,integer,drivers,0…30,empty (NaN)
+orders_nearby,Open orders within ~2–3 km at order time,integer,orders,1…30,none
+supply_ratio,drivers_nearby / orders_nearby,float,drivers per order,0…20,empty if drivers_nearby empty
+surge_multiplier,Price multiplier shown to the client,float,×,1.0…2.6,none
+wait_min,Time from order to car arrival (or search time if failed),float,minutes,0.1…60,empty (NaN)
+trip_km,Trip distance,float,km,0.8…35,empty if not completed
+trip_min,Trip duration,float,minutes,1…200,empty if not completed
+price_kzt,Price paid,float,KZT,"200…25,000",empty if not completed
+payment,Payment method,category,-,"card, cash, Kaspi QR",none
+status,Order outcome,category,-,"completed, cancelled_by_client, no_driver_found",none
+failed,Order not completed (target for H0 #2),boolean,-,True/False,none
+hour,Hour of created_at,integer,hour,0…23,none
+weekday,Day of week,integer,0 = Monday,0…6,none
+is_weekend,Saturday or Sunday,boolean,-,True/False,none
+is_peak,Weekday 07:00–09:59 or 17:00–19:59,boolean,-,True/False,none
+outage_day,9–11 Oct 2026 service outage,boolean,-,True/False,none
